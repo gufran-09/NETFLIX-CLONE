@@ -1,16 +1,123 @@
-# React + Vite
+# Netflix Clone
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern Netflix clone built with React, Vite, and Firebase. This project demonstrates a full-stack streaming platform UI with authentication, movie browsing, and video playback functionality.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **User Authentication** — Sign up, sign in, and logout using Firebase Authentication
+- **Movie Discovery** — Browse movies by category (Blockbuster, Only on Netflix, Upcoming, Top Pics)
+- **Hero Banner** — Featured content with dynamic movie information
+- **Video Player** — Watch movie trailers via embedded YouTube player
+- **Responsive Design** — Mobile-friendly Netflix-style interface
+- **Toast Notifications** — User feedback for auth actions and errors
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React 19 + Vite
+- **Routing**: React Router DOM v7
+- **Backend**: Firebase (Authentication + Firestore)
+- **Styling**: CSS
+- **Notifications**: React Toastify
+- **API**: The Movie Database (TMDB) API
 
-## Expanding the ESLint configuration
+## 📁 Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+NETFLIX_CLONE/
+├── src/
+│   ├── assets/           # Images, icons, card data
+│   ├── components/       # Reusable UI components
+│   │   ├── Footer/       # Footer component
+│   │   ├── Navbar/       # Navigation bar
+│   │   └── TitleCards/   # Movie category cards
+│   ├── pages/            # Page components
+│   │   ├── Home/         # Home page with hero & movie rows
+│   │   ├── Login/        # Authentication page
+│   │   └── Player/       # Video player page
+│   ├── App.jsx           # Main app with routing
+│   ├── firebase.js       # Firebase configuration & auth
+│   ├── index.css         # Global styles
+│   └── main.jsx          # Entry point
+├── public/               # Static assets
+├── index.html            # HTML template
+├── package.json          # Dependencies
+└── vite.config.js        # Vite configuration
+```
+
+## 🔧 Getting Started
+
+### Prerequisites
+
+- Node.js (v18+)
+- npm or yarn
+- Firebase account
+- TMDB API key
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd NETFLIX_CLONE
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Configure Firebase:
+   - Create a project at [Firebase Console](https://console.firebase.google.com/)
+   - Enable Authentication (Email/Password)
+   - Enable Firestore Database
+   - Copy your config to `src/firebase.js`
+
+4. Configure TMDB API:
+   - Get an API key from [The Movie Database](https://www.themoviedb.org/)
+   - Replace the Bearer token in `src/pages/Player/Player.jsx`
+
+5. Start development server:
+```bash
+npm run dev
+```
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+## 🔐 Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_domain
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_TMDB_API_KEY=your_tmdb_api_key
+```
+
+## 📱 Pages
+
+| Route | Description |
+|-------|-------------|
+| `/` | Home page with hero banner and movie categories |
+| `/login` | Sign in / Sign up authentication |
+| `/player/:id` | Movie trailer player (TMDB video) |
+
+## 🎨 Key Components
+
+- **Navbar** — Sticky navigation with logo and menu
+- **Hero Banner** — Full-width featured movie with backdrop
+- **TitleCards** — Horizontal scrollable movie rows
+- **Footer** — Social links and copyright info
+- **Player** — YouTube embedded video player
+
+## 📄 License
+
+This project is for educational purposes. All movie data and trailers are provided by TMDB.
+
+---
+
+Built with ❤️ using React + Vite
